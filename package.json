@@ -8,8 +8,7 @@
     "start": "next start",
     "lint": "eslint src scripts next.config.ts",
     "test": "vitest run --config vitest.config.ts",
-    "db:migrate": "tsx scripts/migrate.ts",
-    "auth:hash": "tsx scripts/hash-passphrase.ts"
+    "db:migrate": "tsx scripts/migrate.ts"
   },
   "dependencies": {
     "next": "^15.4.0",

@@ -10,11 +10,11 @@ Built a single Next.js application with public attendee, panel, projector, all-d
 
 ### Decisions
 
-The architecture was deliberately reduced to one application, one database, one organiser passphrase, explicit route handlers, and browser polling. Routine tasks live in one organiser dashboard. Panel 4 is seeded as an unpublished draft. Database configuration fails honestly rather than switching to incompatible in-memory behaviour.
+The architecture was deliberately reduced to one application, one database, one organiser passphrase, explicit route handlers, and browser polling. Routine tasks live in one organiser dashboard. Panel 4 is seeded as an unpublished draft. Database configuration fails honestly rather than switching to incompatible in-memory behaviour. To make Vercel setup maintainable by the campaign team, the organiser passphrase is stored directly as the sensitive `ORGANIZER_PASSPHRASE` environment value and compared through fixed-length SHA-256 digests with `timingSafeEqual`.
 
 ### Tradeoffs
 
-No WebSockets, ORM, queue, separate backend, or multi-role permission model were added. Login-specific edge rate limiting is left to Vercel WAF configuration rather than adding another persistence subsystem. The content editor accepts speaker data as documented JSON to keep the one-off admin UI small.
+No WebSockets, ORM, queue, separate backend, or multi-role permission model were added. Login-specific edge rate limiting is left to Vercel WAF configuration rather than adding another persistence subsystem. The content editor accepts speaker data as documented JSON to keep the one-off admin UI small. Direct passphrase configuration trades protection against environment-variable disclosure for substantially simpler one-time setup; Vercel access must therefore remain restricted and the passphrase should not be reused elsewhere.
 
 ### Risks
 

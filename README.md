@@ -39,7 +39,7 @@ The system is intentionally small and conventional:
 - One Neon Postgres database accessed only from server routes.
 - Direct, parameterised SQL in `src/lib/db.ts`; no browser database credentials or ORM.
 - Browser polling every 2–4 seconds; no WebSocket service.
-- One scrypt-protected organiser passphrase and signed, expiring HttpOnly session cookie.
+- One sensitive organiser passphrase with constant-time verification and a signed, expiring HttpOnly session cookie.
 - One optional server-only Anthropic integration. AI failure retains the previous summary and never blocks comments or voting.
 - Committed SQL migration and deterministic panel seed data.
 
@@ -60,12 +60,11 @@ Requirements: Node.js 20+ and a Postgres database.
 ```bash
 npm install
 cp .env.example .env.local
-npm run auth:hash -- "a long event passphrase"
 npm run db:migrate
 npm run dev
 ```
 
-Put the generated hash in `ORGANIZER_PASSWORD_HASH`. Fill the other required values described in `.env.example`. `ANTHROPIC_API_KEY` is optional; without it, all non-AI features continue to work.
+Put the chosen event passphrase directly in `ORGANIZER_PASSPHRASE`. Fill the other required values described in `.env.example`. Store all secrets as sensitive Vercel environment variables. `ANTHROPIC_API_KEY` is optional; without it, all non-AI features continue to work.
 
 There is intentionally no in-memory database fallback. Development and production use the same persistence semantics, and missing database configuration fails honestly.
 

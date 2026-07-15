@@ -6,7 +6,7 @@ This is a one-event application maintained by campaigners with coding agents. Ke
 
 - One Next.js App Router application.
 - One Neon Postgres database, accessed only by `src/lib/db.ts`.
-- One organiser role, authenticated by a scrypt passphrase and signed HttpOnly cookie.
+- One organiser role, authenticated by a sensitive environment passphrase and signed HttpOnly cookie. Passphrase comparison uses fixed-length SHA-256 digests and `timingSafeEqual`.
 - Explicit API route handlers in `src/app/api`; do not introduce a generic catch-all router.
 - Browser polling, not WebSockets.
 - Anthropic is optional and server-only. An AI failure must never interrupt comments or voting.
@@ -30,7 +30,6 @@ npm test
 npm run lint
 npm run build
 npm run db:migrate
-npm run auth:hash -- "the event passphrase"
 ```
 
 Run tests and a production build after functional changes. Schema changes require a numbered SQL migration; never make dashboard-only database changes.

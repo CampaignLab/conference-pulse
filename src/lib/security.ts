@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "crypto";
+import { createHash, createHmac, timingSafeEqual } from "crypto";
 
 const COOKIE = "conference_pulse_organizer";
 
@@ -12,18 +12,10 @@ export function hashDevice(deviceId: string): string {
   return createHmac("sha256", required("DEVICE_HASH_SECRET")).update(deviceId).digest("hex");
 }
 
-export function makePasswordHash(passphrase: string): string {
-  const salt = randomBytes(16).toString("hex");
-  const digest = scryptSync(passphrase, salt, 64).toString("hex");
-  return `scrypt$${salt}$${digest}`;
-}
-
 export function verifyPassphrase(passphrase: string): boolean {
-  const [kind, salt, expectedHex] = required("ORGANIZER_PASSWORD_HASH").split("$");
-  if (kind !== "scrypt" || !salt || !expectedHex) return false;
-  const actual = scryptSync(passphrase, salt, 64);
-  const expected = Buffer.from(expectedHex, "hex");
-  return actual.length === expected.length && timingSafeEqual(actual, expected);
+  const expected = createHash("sha256").update(required("ORGANIZER_PASSPHRASE")).digest();
+  const actual = createHash("sha256").update(passphrase).digest();
+  return timingSafeEqual(actual, expected);
 }
 
 export function createSession(): string {
