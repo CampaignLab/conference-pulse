@@ -74,7 +74,7 @@ There is intentionally no in-memory database fallback. Development and productio
 1. Import this repository into the Campaign Lab Vercel account. The project root is the repository root; no Root Directory override is needed.
 2. Add the Neon Marketplace integration and create a Postgres database in the London region.
 3. Add all required values from `.env.example` as sensitive Vercel environment variables.
-4. Run `npm run db:migrate` with the production `DATABASE_URL` to create the schema and seed panels.
+4. Run `npm run db:migrate` with the production `DATABASE_URL`, or paste `migrations/001_initial.sql` into Neon’s SQL Editor, to create the schema and seed panels.
 5. Deploy a preview, complete the rehearsal in [docs/RUNBOOK.md](docs/RUNBOOK.md), then promote the verified deployment.
 
 Vercel functions are pinned to `lhr1` in `vercel.json`. The same file configures the secured daily retention cron.

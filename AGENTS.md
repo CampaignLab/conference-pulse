@@ -37,7 +37,7 @@ Run tests and a production build after functional changes. Schema changes requir
 
 ## Safe modification map
 
-- Event content seed: `src/lib/seed.ts` (only affects a fresh database; use the organiser UI for the live database).
+- Event content seed: `migrations/001_initial.sql` (only affects a fresh database; use the organiser UI for the live database).
 - Design and responsive behaviour: `src/app/globals.css`.
 - Input rules: `src/lib/validation.ts` and its tests.
 - Database behaviour and atomicity: `src/lib/db.ts` plus `migrations/`.
