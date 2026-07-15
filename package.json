@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "test": "vitest run",
+    "lint": "eslint src scripts next.config.ts",
+    "test": "vitest run --config vitest.config.ts",
     "db:migrate": "tsx scripts/migrate.ts",
     "auth:hash": "tsx scripts/hash-passphrase.ts"
   },

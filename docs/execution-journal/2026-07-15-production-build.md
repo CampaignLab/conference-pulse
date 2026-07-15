@@ -6,7 +6,7 @@ Replace the unsafe HTML artifact with a deployable conference application that c
 
 ### Changes
 
-Built a single Next.js application with public attendee, panel, projector, all-day board, Join Us, and organiser routes. Added direct Postgres persistence, deterministic schema and seed data, atomic voting and comment throttling, optional bounded Anthropic summarisation, consent capture, protected exports, deletion, retention, audit events, documentation, and tests.
+Built a single Next.js application with public attendee, panel, projector, all-day board, Join Us, and organiser routes. Added direct Postgres persistence, deterministic schema and seed data, atomic voting and comment throttling, optional bounded Anthropic summarisation, consent capture, protected exports, deletion, retention, audit events, documentation, and tests. The application is at the repository root so Vercel needs no Root Directory override; test, lint, and TypeScript discovery are explicitly scoped to project sources for deterministic agent workflows.
 
 ### Decisions
 
