@@ -59,6 +59,8 @@ For the conference close, open `/screen/day` to show every panel’s result.
 3. Import it into Campaign Lab’s normal system and verify the record count.
 4. Delete the private data from Conference Pulse.
 
+Before the event, organisers can also use **Private data → Clear all test activity** to reset comments, votes, live takes, feedback, and signups without changing the conference programme.
+
 The app also removes signup and feedback records automatically after 30 days. The fuller checklist and fallback plan are in [the event runbook](docs/RUNBOOK.md).
 
 ## How it is built

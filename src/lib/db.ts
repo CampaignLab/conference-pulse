@@ -150,6 +150,31 @@ export async function purgePrivateData(source = "manual") {
   } catch (error) { await client.query("rollback"); throw error; } finally { client.release(); }
 }
 
+export async function resetEventData() {
+  const client = await pool().connect();
+  try {
+    await client.query("begin");
+    await client.query("update event_state set active_panel_id=null, ballot_open=false, updated_at=now() where singleton");
+    const summaries = await client.query("delete from summaries returning panel_id");
+    await client.query("delete from summary_locks");
+    const votes = await client.query("delete from votes returning id");
+    const comments = await client.query("delete from comments returning id");
+    await client.query("delete from comment_rate_limits");
+    const feedback = await client.query("delete from feedback returning id");
+    const signups = await client.query("delete from signups returning id");
+    const deleted = {
+      summaries: summaries.rowCount ?? 0,
+      votes: votes.rowCount ?? 0,
+      comments: comments.rowCount ?? 0,
+      feedback: feedback.rowCount ?? 0,
+      signups: signups.rowCount ?? 0,
+    };
+    await client.query("insert into admin_audit (action,metadata) values ('reset_event_data',$1)", [JSON.stringify(deleted)]);
+    await client.query("commit");
+    return deleted;
+  } catch (error) { await client.query("rollback"); throw error; } finally { client.release(); }
+}
+
 export async function retentionPurge() {
   const [signups, feedback] = await Promise.all([
     pool().query("delete from signups where created_at < now() - interval '30 days' returning id"),

@@ -17,6 +17,8 @@ Use one stable production URL in the attendee QR code. Keep `/screen` and `/admi
 5. Open `/` on an iPhone and Android phone. Add a comment, open the ballot from the organiser phone, vote from both attendee phones, close it, and check the result.
 6. Submit a test signup and feedback item. Export them, inspect the file, and purge the preview database.
 
+For a production rehearsal, use **Private data → Clear all test activity** after checking the test flow. This preserves the panel programme while closing the live panel and deleting comments, votes, summaries, feedback, and signups.
+
 ## Running each panel
 
 1. In `/admin` → **Live room**, choose the panel when it begins. Attendee home pages update within about four seconds.
